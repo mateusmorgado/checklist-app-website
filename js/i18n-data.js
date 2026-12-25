@@ -1,6 +1,23 @@
 // German translation. The English text on the page is the key; the swap happens in the browser, for text nodes and a few attributes.
 // Add a line here when you add English text. User quotes in the work tree stay in the original English.
 window.I18N_DE = {
+"Fly": "Fliegen",
+"Say hi to the co-pilot": "Sag dem Co-Piloten Hallo",
+"You fly today!": "Heute fliegst du!",
+"Now you’re": "Jetzt bist du",
+"the pilot.": "der Pilot.",
+"Tick all four and we take off.": "Hak alle vier ab, dann heben wir ab.",
+"Preflight": "Vor dem Start",
+"Alex is on board": "Alex ist an Bord",
+"Flaps are set": "Klappen gesetzt",
+"Runway lights on": "Pistenlichter an",
+"Engine running": "Motor läuft",
+"Checked.": "Abgehakt.",
+"You did it.": "Geschafft.",
+"Four ticks and nothing forgotten. That is the whole app.": "Vier Haken, nichts vergessen. Das ist die ganze App.",
+"Fly again": "Noch mal fliegen",
+"All four are ticked. The plane is taking off.": "Alle vier sind abgehakt. Das Flugzeug hebt ab.",
+"The plane drew a check mark in the sky.": "Das Flugzeug hat einen Haken in den Himmel gezeichnet.",
 "Save it once.": "Einmal anlegen.",
 "Pick it anytime.": "Immer parat.",
 "Your lists stay saved in the app. The gym, a holiday, leaving the apartment, even a visit from your mother-in-law: pick the one you need, right when you need it.": "Deine Listen bleiben in der App gespeichert. Gym, Urlaub, Wohnung verlassen, sogar der Besuch der Schwiegermutter: Wähl die, die du gerade brauchst.",
