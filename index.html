@@ -62,7 +62,7 @@
     <span>Checklist<b>Pro</b></span>
   </a>
   <nav class="nav-links" aria-label="Sections">
-    <a href="#story">Video</a><a href="#pro">Pro</a><a href="#ideas">Ideas</a><a href="#looks">Looks</a><a href="#install">Install</a><a href="#game">Game</a>
+    <a href="#story">Video</a><a href="#pro">Pro</a><a href="#ideas">Ideas</a><a href="#takeoff">Fly</a><a href="#looks">Looks</a><a href="#install">Install</a><a href="#game">Game</a>
   </nav>
   <div class="nav-cta">
     <button class="btn white icon lang" id="lang-toggle" type="button" data-no-i18n aria-label="Auf Deutsch wechseln">DE</button>
@@ -72,7 +72,7 @@
     <button class="btn white icon menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m1" d="M4 7h16"/><path class="m2" d="M4 12h16"/><path class="m3" d="M4 17h16"/></svg></button>
   </div>
   <div class="nav-panel" id="nav-panel" hidden>
-    <a class="np-link" href="#story">Video</a><a class="np-link" href="#pro">Pro</a><a class="np-link" href="#ideas">Ideas</a><a class="np-link" href="#looks">Looks</a><a class="np-link" href="#install">Install</a><a class="np-link" href="#game">Game</a>
+    <a class="np-link" href="#story">Video</a><a class="np-link" href="#pro">Pro</a><a class="np-link" href="#ideas">Ideas</a><a class="np-link" href="#takeoff">Fly</a><a class="np-link" href="#looks">Looks</a><a class="np-link" href="#install">Install</a><a class="np-link" href="#game">Game</a>
     <button class="btn white" id="np-journey" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v8m0 0a3 3 0 1 0 0 6a3 3 0 0 0 0-6Zm0-8a2 2 0 1 0 0 .01M18 4v4a4 4 0 0 1-4 4h-2"/></svg><span>How it was made</span></button>
     <a class="btn yellow" data-app href="https://app.checklist.morgado.tech/" target="_blank" rel="noopener">Open the app</a>
   </div>
@@ -109,6 +109,12 @@
   <div class="hero-phone" id="hero-phone" aria-hidden="true">
     <div class="phone tilt" style="--pw:270px"><div class="screen"><div class="swipe" id="hero-swipe"></div></div></div>
     <div class="swipe-meta"><span class="swipe-name" id="swipe-name">Minimalist</span><span class="swipe-dots" id="swipe-dots"></span></div>
+  </div>
+  <!-- the co-pilot as a live 3D character: loaded once the intro is over (js/fly.js) -->
+  <div class="cop3d" id="cop3d">
+    <canvas aria-hidden="true"></canvas>
+    <button class="cop-hit" type="button" tabindex="-1" aria-label="Say hi to the co-pilot"></button>
+    <a class="cop-say off" href="#takeoff"><small>Co-pilot</small><span>You fly today!</span></a>
   </div>
 </section>
 
@@ -474,6 +480,32 @@
   </div>
 </section>
 
+<!-- TAKE-OFF: the visitor runs a real checklist, and the plane takes off. 3D scene in js/3d/takeoff.js, loaded when it gets near -->
+<section class="section takeoff" id="takeoff" aria-labelledby="takeoff-title">
+  <div class="tk-sky" aria-hidden="true"><canvas id="tk-canvas"></canvas></div>
+  <div class="tk-ui" id="tk-ui">
+    <div class="tk-head">
+      <h2 id="takeoff-title" class="mega"><span>Now you’re</span> <span class="hl">the pilot.</span></h2>
+      <p class="lead">Tick all four and we take off.</p>
+    </div>
+    <div class="tk-card" id="tk-card">
+      <div class="tk-top"><b>Preflight</b><span class="tk-prog" aria-hidden="true"><i id="tk-bar"></i></span><span class="tk-count" id="tk-count" data-no-i18n>0/4</span></div>
+      <ol class="tk-list">
+        <li><button type="button" class="tk-item" data-k="alex" aria-pressed="false"><svg class="tk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20.5c1-4 4-6 8-6s7 2 8 6"/></svg><span>Alex is on board</span><i class="bx" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="tk-item" data-k="flaps" aria-pressed="false"><svg class="tk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h13a4 4 0 0 1 4 4M3 9v4h9M13 13l6 6"/></svg><span>Flaps are set</span><i class="bx" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="tk-item" data-k="lights" aria-pressed="false"><svg class="tk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.2 1 2.1h5c0-.9.3-1.5 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Runway lights on</span><i class="bx" aria-hidden="true"></i></button></li>
+        <li><button type="button" class="tk-item" data-k="engine" aria-pressed="false"><svg class="tk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 10c-1-5 0-7 2.500-7s2 4-1 7.500M14 12c5-1 7 0 7 2.500s-4 2-7.500-1M12 14c1 5 0 7-2.500 7s-2-4 1-7.500M10 12c-5 1-7 0-7-2.500s4-2 7.500 1"/></svg><span>Engine running</span><i class="bx" aria-hidden="true"></i></button></li>
+      </ol>
+    </div>
+  </div>
+  <div class="tk-end" id="tk-end" inert>
+    <p class="mega" id="tk-done"><span>Checked.</span> <span class="hl">You did it.</span></p>
+    <p class="lead">Four ticks and nothing forgotten. That is the whole app.</p>
+    <div class="tk-acts"><a class="btn big yellow" data-app href="https://app.checklist.morgado.tech/" target="_blank" rel="noopener">Open the app</a><button class="btn big white" id="tk-again" type="button">Fly again</button></div>
+  </div>
+  <p class="sr-only" id="tk-live" role="status"></p>
+</section>
+
 <!-- LOOKS + TRY IT -->
 <section class="section red2" id="looks" aria-labelledby="looks-title">
   <div class="wrap">
@@ -660,5 +692,6 @@
 <script src="js/i18n.js"></script>
 <script src="js/site.js"></script>
 <script src="js/lists.js"></script>
+<script src="js/fly.js"></script>
 </body>
 </html>

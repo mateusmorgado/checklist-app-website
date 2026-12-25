@@ -202,7 +202,7 @@
   // four seconds after the intro the co-pilot sneaks in from the left (the right on phones), points at "Checklist prompt" and ducks back out
   let peeked = false;
   function peek() {
-    const bot = $('#pilot .bot'), target = $('.hero .l3 .hl'); if (!bot || !target || reduce || scrollY > innerHeight * .3) return;
+    const bot = $('#pilot .bot'), target = $('.hero .l3 .hl'); if (!bot || !target || reduce || scrollY > innerHeight * .3) { document.body.classList.add('hero-done'); return; }
     const p = document.createElement('div'); p.className = 'peek'; p.setAttribute('aria-hidden', 'true'); p.appendChild(bot.cloneNode(true)); document.body.appendChild(p);
     const fromRight = matchMedia('(max-width: 640px)').matches; p.classList.toggle('right', fromRight); // phones: he sneaks in from the right
     const r = target.getBoundingClientRect(), w = p.offsetWidth, gap = fromRight ? innerWidth - r.right : r.left;
@@ -210,7 +210,7 @@
     p.style.setProperty('--hide', Math.min(.62, Math.max(.4, .8 - (gap - 4) / w))); // where the headline starts near the edge, more of him stays hidden so his body never covers the words
     void p.offsetWidth; p.classList.add('in');
     setTimeout(() => p.classList.remove('in'), 650 + 2500);
-    setTimeout(() => p.remove(), 650 + 2500 + 900);
+    setTimeout(() => { p.remove(); document.body.classList.add('hero-done'); }, 650 + 2500 + 900); // then he comes back in 3D (js/fly.js)
   }
   // on small screens the headline plays in the middle of the screen, then rises to its place
   const lineBox = $('.lines'); let lift = 0;
