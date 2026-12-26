@@ -7,7 +7,7 @@
   };
   const BRANCHES = {
     rn: { lane: 3, end: 'dead' }, ai: { lane: 1, end: 'merge' }, num: { lane: 2, end: 'open' }, sound: { lane: 3, end: 'merge' },
-    timer: { lane: 3, end: 'dead' }, wstats: { lane: 2, end: 'dead' }, wvideo: { lane: 1, end: 'merge' }, wflows: { lane: 3, end: 'dead' }, agents: { lane: 3, end: 'dead' }, apk: { lane: 3, end: 'merge' }, future: { lane: 1, end: 'open' },
+    timer: { lane: 3, end: 'dead' }, wstats: { lane: 2, end: 'dead' }, wvideo: { lane: 1, end: 'merge' }, wflows: { lane: 3, end: 'dead' }, agents: { lane: 3, end: 'dead' }, walex: { lane: 1, end: 'merge' }, apk: { lane: 3, end: 'merge' }, future: { lane: 1, end: 'open' },
   };
   const R = (type, title, text, says, branch) => ({ type, title, text, says, branch });
   const ROWS = [
@@ -81,6 +81,23 @@
     R('feature', 'Install, Impressum and a game', 'Install steps for every device, an Impressum, and Touchdown Checkbot, a landing game that opens on Play.', 'Add a cute but little play the game section.'),
     R('feature', 'This film', 'Eight seconds of back and forth while the app grows from a plain list to today.', 'Make an animation with the amount of back and forth with Claude.'),
     R('ship', 'Live on Vercel', 'checklist-app-website.vercel.app, pushed from main.', null),
+    R('feature', 'A looks drum', 'The colour picker became a drum you roll sideways, like the timer wheel on a phone.', 'When you set a timer you roll the wheel. This wheel should run horizontal and be cool.'),
+    R('feature', 'A hand that picks a colour', 'A cartoon hand rises from below the iPhone, swipes it and picks a new colour set, so visitors see the looks change.', 'A cool hand comes from under the viewport under the iPhone.'),
+    R('bug', 'Blue ended up green', 'The hand chose blue, but the page landed on light green. Now it lands where it points.', 'When it changes to blue, somehow it ends in that light green.'),
+    R('feature', 'The Alex story', 'A 35-second animated ad starring Alex and the co-pilot, right under the hero, with voices made with ElevenLabs in English and German.', null, 'walex'),
+    R('bug', 'The new address went dark', 'checklist.morgado.tech had no certificate yet. One DNS record at the registrar brought it back.', 'Why is checklist.morgado.tech not working?'),
+    R('feature', 'Every film in two languages', 'Flag tabs on each video window switch between the English and German versions.', 'Add a language toggle under the videos so people know the extent of my work.'),
+    R('decision', 'Built for an employer', 'A full polish pass with that reader in mind: German layout, accessibility, speed, credits and the new domain.', 'This is a project to showcase I can do stuff for an Arbeitgeber.'),
+    R('feature', 'The Alex story in 3D', 'The whole film was rebuilt in 3D with the same voices, and replaced the flat version.', null, 'walex'),
+    R('feature', 'A headline that falls', '“Not just a list.” drops onto the iPhone when you scroll past it, and the co-pilot jumps.', 'It should fall, hit the iPhone and drop to the left. If possible scare the robot.'),
+    R('bug', 'Films kept playing', 'Both films now pause on their own once they leave the screen.', 'When I scroll down after the videos, they don’t stop.'),
+    R('feature', 'The phone comes in last', 'The hero iPhone waits for everything else to load, then slides in from the right.', 'It should come from the right to the left in an animation.'),
+    R('bug', 'An open window at 0:26', 'In the film the window stayed open, the very thing the app prevents. One second was rendered again.', 'That window should be closed. That is the whole idea of the app.'),
+    R('feature', 'Lists you keep', 'The main selling point, on light green: Alex runs saved lists for the gym, a holiday, leaving the flat and a mother-in-law visit.', 'A checklist for dealing with the mother-in-law? Would that be funny?'),
+    R('feature', 'Pilots do it. Doctors do it.', 'One big line above the cockpit film, then: your turn.', 'Doctors and pilots use checklists every day. Now it is your turn.'),
+    R('bug', 'The page slid sideways', 'On phones the page could be dragged left and right. Now it stays put.', 'The viewport allows movement left to right.'),
+    R('feature', 'A 3D take-off', 'Tick four preflight items and a 3D plane takes off and draws a check mark in the sky. The co-pilot in the hero turned 3D too.', 'Make it more UAU.'),
+    R('ship', 'checklist.morgado.tech', 'Its own domain. More than 30 pull requests, each one previewed by Mateus before it went live.', null),
   ];
 
   function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
