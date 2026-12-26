@@ -1400,3 +1400,9 @@ html.booting .hero-phone, body.phone-wait .hero-phone { visibility: hidden; tran
 @media (min-width: 1001px) and (max-height: 720px) { .cop-say { font-size: 16px; top: 58%; } }
 @media (min-width: 1101px) and (max-width: 1400px) { .nav-links { gap: 0; } .nav-links a { font-size: 15px; padding: 8px 7px; } .nav-cta { gap: 9px; } .nav-cta .btn { padding: 0 12px; font-size: 15px; } }
 @media (min-width: 1101px) and (max-width: 1220px) { .nav-links a[href="#takeoff"] { display: none; } } /* no room for a seventh link; it stays in the menu */
+
+/* ---------- footer: the last screen fits the viewport ---------- */
+.foot { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: clamp(32px, 7svh, 120px) 0 clamp(72px, 11svh, 120px); }
+.foot-big { font-size: clamp(48px, min(16vw, 19svh), 240px); }
+.foot-top { margin-bottom: clamp(24px, 5svh, 56px); gap: clamp(16px, 3svh, 28px); }
+.foot-acts { gap: clamp(12px, 2svh, 18px); }
