@@ -1424,3 +1424,21 @@ html.booting .hero-phone, body.phone-wait .hero-phone { visibility: hidden; tran
   100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .line.jig .ch { animation: none !important; } }
+
+/* the hero entrance: once the line under the headline is typed, the rest comes in one by one, each its own way.
+   The yellow button pops up, "Watch the video" swings in from the left, Replay spins in, the arrow drops from above, the colour chips slide in from the edge. */
+@media (prefers-reduced-motion: no-preference) {
+  body.enter .hero .cta-row, body.enter .hero-down, body.enter .swatches { transition: none; }
+  body.enter .hero .cta-row > .btn.yellow { animation: in-pop .6s cubic-bezier(.3, 1.7, .5, 1) both; }
+  body.enter #watch-btn { animation: in-swing .7s cubic-bezier(.3, 1.5, .5, 1) .22s both; transform-origin: 0 100%; }
+  body.enter .hero .replay { animation: in-fade .3s ease-out .5s both; }
+  body.enter .hero .replay svg { animation: in-spin .8s cubic-bezier(.3, 1.3, .5, 1) .5s both; }
+  body.enter .hero-down { animation: in-drop .75s cubic-bezier(.4, 0, .6, 1) .75s both; }
+  body.enter .swatches { animation: in-slide .65s cubic-bezier(.3, 1.5, .5, 1) 1s both; }
+}
+@keyframes in-pop { 0% { opacity: 0; transform: translateY(46px) scale(.4) rotate(-10deg); } 40% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes in-swing { 0% { opacity: 0; transform: translateX(-90px) rotate(-14deg); } 35% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes in-fade { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+@keyframes in-spin { from { transform: rotate(-540deg) scale(.3); } to { transform: none; } }
+@keyframes in-drop { 0% { opacity: 0; transform: translateY(-140px); } 20% { opacity: 1; } 55% { transform: none; } 70% { transform: translateY(-22px) scale(1.08, .92); } 85% { transform: none; } 92% { transform: translateY(-6px); } 100% { opacity: 1; transform: none; } }
+@keyframes in-slide { 0% { opacity: 0; transform: translateX(-160px) rotate(-12deg); } 40% { opacity: 1; } 100% { opacity: 1; transform: none; } }

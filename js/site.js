@@ -153,6 +153,7 @@
     });
   }
   // after the headline lands: the header slides in, then the line under it is typed out, then the rest follows in order
+  let enterT = 0;
   async function typeSub(ok) {
     const b = document.body, src = $('.hero .sub-src'), out = $('.hero .sub-type');
     $$('.hero .sub, .hero .cta-row').forEach(e => e.classList.add('in'));
@@ -160,7 +161,7 @@
     const txt = src.textContent; out.textContent = '';
     await wait(450);
     for (let k = 0, t0 = performance.now(); k < txt.length;) { if (!ok()) { b.classList.remove('typing'); return; } k = Math.min(txt.length, Math.floor((performance.now() - t0) / 7.25)); out.textContent = txt.slice(0, k); await wait(8); } // about 7ms a letter: twice as fast as before
-    await wait(150); if (!ok()) return; b.classList.add('caret-hold'); b.classList.remove('typing');
+    await wait(150); if (!ok()) return; b.classList.add('caret-hold', 'enter'); b.classList.remove('typing'); clearTimeout(enterT); enterT = setTimeout(() => b.classList.remove('enter'), 2200); // each button comes in its own way, one after the other (css: "the hero entrance")
     setTimeout(() => { b.classList.remove('caret-hold'); out.textContent = ''; }, 2000); // the cursor keeps blinking for two seconds
     // the header comes last, dropping in from the top once the rest is in place
     await wait(900); b.classList.remove('intro-first');
