@@ -4,7 +4,7 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const SPEED = 1.5, iwait = ms => wait(ms / SPEED); // the hero intro plays 1.5x faster
+  const FASTER = 1.2, SPEED = 1.5 * FASTER, iwait = ms => wait(ms / SPEED); // the hero intro plays 1.8x faster (1.5x, then 1.2x on top); the typing and entrance after it 1.2x
 
   // links to the real app
   $$('[data-app]').forEach(a => { a.href = window.APP_URL + '/'; a.target = '_blank'; a.rel = 'noopener'; });
@@ -159,13 +159,13 @@
     $$('.hero .sub, .hero .cta-row').forEach(e => e.classList.add('in'));
     b.classList.add('typing'); b.classList.remove('intro');
     const txt = src.textContent; out.textContent = '';
-    await wait(450);
-    for (let k = 0, t0 = performance.now(); k < txt.length;) { if (!ok()) { b.classList.remove('typing'); return; } k = Math.min(txt.length, Math.floor((performance.now() - t0) / 7.25)); out.textContent = txt.slice(0, k); await wait(8); } // about 7ms a letter: twice as fast as before
-    await wait(150); if (!ok()) return; b.classList.add('caret-hold', 'enter'); b.classList.remove('typing'); clearTimeout(enterT); enterT = setTimeout(() => b.classList.remove('enter'), 2200); // each button comes in its own way, one after the other (css: "the hero entrance")
-    setTimeout(() => { b.classList.remove('caret-hold'); out.textContent = ''; }, 2000); // the cursor keeps blinking for two seconds
+    await wait(450 / FASTER);
+    for (let k = 0, t0 = performance.now(); k < txt.length;) { if (!ok()) { b.classList.remove('typing'); return; } k = Math.min(txt.length, Math.floor((performance.now() - t0) / (7.25 / FASTER))); out.textContent = txt.slice(0, k); await wait(8); } // about 7ms a letter: twice as fast as before
+    await wait(150 / FASTER); if (!ok()) return; b.classList.add('caret-hold', 'enter'); b.classList.remove('typing'); clearTimeout(enterT); enterT = setTimeout(() => b.classList.remove('enter'), 2200 / FASTER); // each button comes in its own way, one after the other (css: "the hero entrance")
+    setTimeout(() => { b.classList.remove('caret-hold'); out.textContent = ''; }, 2000 / FASTER); // the cursor keeps blinking for a little under two seconds
     // the header comes last, dropping in from the top once the rest is in place
-    await wait(900); b.classList.remove('intro-first');
-    await wait(450); if (!ok()) return; await showPhone(); // the phone comes last, once the header is in
+    await wait(900 / FASTER); b.classList.remove('intro-first');
+    await wait(450 / FASTER); if (!ok()) return; await showPhone(); // the phone comes last, once the header is in
     if (!peeked) { peeked = true; await wait(500); if (ok()) { if (canPointer()) await pointerDemo(ok); else await wait(700); if (ok()) peek(); } } // the pointer sets off 0.7s sooner, so the colour changes sooner; phones keep the robot's 1.5s
   }
   // the hero phone stays out of sight until everything else in the hero is in, then slides in from the right.
@@ -267,7 +267,7 @@
     lines[2].classList.remove('broke'); void lines[2].offsetWidth; lines[2].classList.add('broke'); setTimeout(() => lines[2].classList.remove('broke'), 1300 / SPEED);
     if (!canPark()) lines.slice(0, 2).forEach(l => l.classList.remove('hit'));
     jig(lines[2]); lines.slice(0, 2).forEach(l => jig(l, true)); // every letter squishes: the big line flattens, the struck ones bunch up as they are shoved
-    lines[2].classList.remove('squash'); void lines[2].offsetWidth; lines[2].classList.add('squash'); clearTimeout(lines[2]._sq); lines[2]._sq = setTimeout(() => lines[2].classList.remove('squash'), 650);
+    lines[2].classList.remove('squash'); void lines[2].offsetWidth; lines[2].classList.add('squash'); clearTimeout(lines[2]._sq); lines[2]._sq = setTimeout(() => lines[2].classList.remove('squash'), 650 / FASTER);
     if (canPark()) { park(); } else { lines.slice(0, 2).forEach(l => { l.style.height = l.offsetHeight + 'px'; void l.offsetHeight; l.classList.add('fell'); }); await iwait(450); if (!ok()) return; lines.slice(0, 2).forEach(l => l.classList.add('gone')); }
     await iwait(500); if (!ok()) return; centerLines();
     await iwait(700); if (!ok()) return; if (lift) { liftLines(); await iwait(750); if (!ok()) return; } typeSub(ok);
