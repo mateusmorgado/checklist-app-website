@@ -1442,3 +1442,8 @@ html.booting .hero-phone, body.phone-wait .hero-phone { visibility: hidden; tran
 @keyframes in-spin { from { transform: rotate(-540deg) scale(.3); } to { transform: none; } }
 @keyframes in-drop { 0% { opacity: 0; transform: translateY(-140px); } 20% { opacity: 1; } 55% { transform: none; } 70% { transform: translateY(-22px) scale(1.08, .92); } 85% { transform: none; } 92% { transform: translateY(-6px); } 100% { opacity: 1; transform: none; } }
 @keyframes in-slide { 0% { opacity: 0; transform: translateX(-160px) rotate(-12deg); } 40% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+/* ---------- footer: the last screen fits the viewport ---------- */
+.foot { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: clamp(32px, 7svh, 120px) 0 clamp(72px, 11svh, 120px); }
+.foot-big { font-size: clamp(48px, min(16vw, 19svh), 240px); }
+.foot-top { margin-bottom: clamp(24px, 5svh, 56px); gap: clamp(16px, 3svh, 28px); }
+.foot-acts { gap: clamp(12px, 2svh, 18px); }
