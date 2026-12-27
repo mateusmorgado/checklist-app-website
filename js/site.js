@@ -22,6 +22,30 @@
     setTimeout(() => { confetti.innerHTML = ''; }, 4200);
   }
   let introRun = 0;
+  // every letter of the headline gets its own box so it can squish when the lines hit each other.
+  // The words keep their English and German text and are rebuilt when the language changes (js/i18n.js skips data-no-i18n).
+  // --d: the wave starts in the middle of the line and runs out to both ends; --k: neighbours lean opposite ways
+  const DE = window.I18N_DE || {}, REV = {}; Object.keys(DE).forEach(k => { REV[DE[k]] = k; });
+  const words = [];
+  lines.forEach(l => {
+    const tw = document.createTreeWalker(l, NodeFilter.SHOW_TEXT), nodes = []; for (let n; (n = tw.nextNode());) if (n.nodeValue.trim()) nodes.push(n);
+    nodes.forEach(n => {
+      const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(n.nodeValue), core = m[2], en = core in DE ? core : (REV[core] || core);
+      const w = document.createElement('span'); w.className = 'sq'; w.setAttribute('data-no-i18n', ''); w.dataset.en = en; w.dataset.de = DE[en] || en;
+      const f = document.createDocumentFragment(); if (m[1]) f.appendChild(document.createTextNode(m[1])); f.appendChild(w); if (m[3]) f.appendChild(document.createTextNode(m[3]));
+      n.replaceWith(f); words.push(w);
+    });
+  });
+  function spell() {
+    const de = document.documentElement.getAttribute('data-lang') === 'de';
+    words.forEach(w => { w.textContent = ''; for (const c of de ? w.dataset.de : w.dataset.en) { if (c === ' ') { w.appendChild(document.createTextNode(' ')); continue; } const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; w.appendChild(s); } });
+    lines.forEach(l => { const chs = $$('.ch', l); chs.forEach((s, i) => { s.style.setProperty('--d', Math.round(Math.abs(i - (chs.length - 1) / 2) * 11) + 'ms'); s.style.setProperty('--k', i % 2 ? 1 : -1); s.style.setProperty('--up', i % 3 ? 1 : 1.6); }); });
+  }
+  spell(); new MutationObserver(spell).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
+  function jig(l, side) {
+    l.classList.remove('jig', 'side'); void l.offsetWidth; l.classList.add('jig'); if (side) l.classList.add('side');
+    clearTimeout(l._jig); l._jig = setTimeout(() => l.classList.remove('jig', 'side'), 1100);
+  }
   // The two struck lines are shoved to the left edge by the big line and wait there. They fall like gravity when the page is scrolled.
   const hero = $('.hero'), canPark = () => innerWidth >= 900 && innerWidth > innerHeight;
   const lot = document.createElement('div'); lot.className = 'lines parking'; lot.setAttribute('aria-hidden', 'true'); hero.appendChild(lot);
@@ -129,6 +153,7 @@
     });
   }
   // after the headline lands: the header slides in, then the line under it is typed out, then the rest follows in order
+  let enterT = 0;
   async function typeSub(ok) {
     const b = document.body, src = $('.hero .sub-src'), out = $('.hero .sub-type');
     $$('.hero .sub, .hero .cta-row').forEach(e => e.classList.add('in'));
@@ -136,7 +161,7 @@
     const txt = src.textContent; out.textContent = '';
     await wait(450);
     for (let k = 0, t0 = performance.now(); k < txt.length;) { if (!ok()) { b.classList.remove('typing'); return; } k = Math.min(txt.length, Math.floor((performance.now() - t0) / 7.25)); out.textContent = txt.slice(0, k); await wait(8); } // about 7ms a letter: twice as fast as before
-    await wait(150); if (!ok()) return; b.classList.add('caret-hold'); b.classList.remove('typing');
+    await wait(150); if (!ok()) return; b.classList.add('caret-hold', 'enter'); b.classList.remove('typing'); clearTimeout(enterT); enterT = setTimeout(() => b.classList.remove('enter'), 2200); // each button comes in its own way, one after the other (css: "the hero entrance")
     setTimeout(() => { b.classList.remove('caret-hold'); out.textContent = ''; }, 2000); // the cursor keeps blinking for two seconds
     // the header comes last, dropping in from the top once the rest is in place
     await wait(900); b.classList.remove('intro-first');
@@ -233,7 +258,7 @@
     await iwait(900); if (!ok()) return; lines[0].classList.add('struck');
     await iwait(650); if (!ok()) return; lines[1].classList.add('show');
     // the second line flies up into the first: both knock and stay tilted, each its own way
-    await iwait(230); if (!ok()) return; lines.slice(0, 2).forEach(l => l.classList.add('hit')); hero.classList.remove('shake'); void hero.offsetWidth; hero.classList.add('shake');
+    await iwait(230); if (!ok()) return; lines.slice(0, 2).forEach(l => { l.classList.add('hit'); jig(l); }); hero.classList.remove('shake'); void hero.offsetWidth; hero.classList.add('shake');
     await iwait(900); if (!ok()) return; lines[1].classList.add('struck');
     await iwait(750); if (!ok()) return; lines[2].classList.add('show'); burst();
     await iwait(240); if (!ok()) return;
@@ -241,7 +266,9 @@
     // the impact knocks the big line apart for a moment: "Checklist prompt" tips over, "app" lands almost upright, then both snap back
     lines[2].classList.remove('broke'); void lines[2].offsetWidth; lines[2].classList.add('broke'); setTimeout(() => lines[2].classList.remove('broke'), 1300 / SPEED);
     if (!canPark()) lines.slice(0, 2).forEach(l => l.classList.remove('hit'));
-    if (canPark()) { lines[2].classList.add('squash'); lines[2].addEventListener('animationend', () => lines[2].classList.remove('squash'), { once: true }); park(); } else { lines.slice(0, 2).forEach(l => { l.style.height = l.offsetHeight + 'px'; void l.offsetHeight; l.classList.add('fell'); }); await iwait(450); if (!ok()) return; lines.slice(0, 2).forEach(l => l.classList.add('gone')); }
+    jig(lines[2]); lines.slice(0, 2).forEach(l => jig(l, true)); // every letter squishes: the big line flattens, the struck ones bunch up as they are shoved
+    lines[2].classList.remove('squash'); void lines[2].offsetWidth; lines[2].classList.add('squash'); clearTimeout(lines[2]._sq); lines[2]._sq = setTimeout(() => lines[2].classList.remove('squash'), 650);
+    if (canPark()) { park(); } else { lines.slice(0, 2).forEach(l => { l.style.height = l.offsetHeight + 'px'; void l.offsetHeight; l.classList.add('fell'); }); await iwait(450); if (!ok()) return; lines.slice(0, 2).forEach(l => l.classList.add('gone')); }
     await iwait(500); if (!ok()) return; centerLines();
     await iwait(700); if (!ok()) return; if (lift) { liftLines(); await iwait(750); if (!ok()) return; } typeSub(ok);
   }
